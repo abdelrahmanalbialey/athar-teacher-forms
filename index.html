@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أثر · تسجيل حصة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#084830; --gold:#C8A048; --gold-light:#E7CF95; --gold-deep:#A67C2E;
+    --ivory:#F8F0E0; --ivory-2:#FDF8EE; --ink:#12312A; --muted:#6B7C74; --line:#DCC9A0;
+    --shadow:0 30px 60px -25px rgba(4,41,28,.55), 0 4px 14px rgba(4,41,28,.18);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;overflow-x:hidden}
+  body{
+    font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+    background:
+      radial-gradient(1100px 600px at 80% -10%, rgba(200,160,72,.22), transparent 60%),
+      radial-gradient(900px 520px at 10% 110%, rgba(200,160,72,.13), transparent 65%),
+      linear-gradient(160deg,#0A5539 0%, #084830 45%, #04291C 100%);
+    color:var(--ink); min-height:100vh; padding:26px 16px 38px;
+    display:flex; justify-content:center; align-items:flex-start;
+    -webkit-text-size-adjust:100%;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23C8A048' stroke-width='1'><path d='M60 8 L74 46 L112 60 L74 74 L60 112 L46 74 L8 60 L46 46 Z'/><path d='M60 26 L68 52 L94 60 L68 68 L60 94 L52 68 L26 60 L52 52 Z'/></g></svg>");
+    background-size:120px 120px;
+  }
+  .shell{width:100%;max-width:660px;position:relative;z-index:1}
+  .brand{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:18px}
+  .mark{width:44px;height:44px;margin-bottom:6px;opacity:.95}
+  .wordmark{font-family:'Amiri',serif;font-size:42px;line-height:1;color:var(--ivory);letter-spacing:1px;text-shadow:0 2px 24px rgba(200,160,72,.35)}
+  .tagline{margin-top:7px;font-size:10px;letter-spacing:.3em;color:var(--gold-light);text-transform:uppercase;font-weight:500}
+  .rule{display:flex;align-items:center;gap:10px;margin-top:11px;width:160px}
+  .rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);display:block}
+  .rule b{width:6px;height:6px;background:var(--gold);transform:rotate(45deg);display:block}
+  .card{position:relative;background:linear-gradient(180deg,var(--ivory-2),var(--ivory));border-radius:18px;box-shadow:var(--shadow);padding:30px 26px 26px}
+  .card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(200,160,72,.45);border-radius:12px;pointer-events:none}
+  .card > *{position:relative}
+  .head{text-align:center;margin-bottom:18px}
+  .head h1{font-family:'Amiri',serif;font-size:28px;margin:0;color:var(--green);font-weight:700}
+  .head p{margin:7px 0 0;font-size:12.5px;color:var(--muted);line-height:1.8}
+  .sect{display:flex;align-items:center;gap:10px;margin:22px 0 14px}
+  .sect span{font-size:11px;letter-spacing:.16em;color:var(--gold-deep);font-weight:600;white-space:nowrap}
+  .sect i{flex:1;height:1px;background:linear-gradient(90deg,rgba(200,160,72,.5),transparent)}
+  .field{margin-bottom:15px}
+  .label{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--gold-deep);font-weight:600;margin-bottom:7px}
+  .label span{color:#B0392E}
+  input[type=text],input[type=date],input[type=time],textarea{
+    width:100%;height:52px;padding:0 15px;border-radius:12px;border:1px solid var(--line);
+    background:#FFFDF8;color:var(--ink);font-family:inherit;font-size:16px;font-weight:500;
+    appearance:none;outline:none;transition:border-color .18s, box-shadow .18s, background .18s;
+  }
+  textarea{height:auto;min-height:78px;padding:13px 15px;line-height:1.7;resize:vertical}
+  input::placeholder,textarea::placeholder{color:#A9B3AC;font-weight:400;font-size:15px}
+  input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,160,72,.16);background:#fff}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .seg{display:flex;gap:6px;background:#F1EADA;padding:5px;border-radius:12px;border:1px solid rgba(220,201,160,.7);flex-wrap:wrap}
+  .seg button{flex:1;min-width:62px;min-height:44px;border:0;background:transparent;padding:9px 4px;border-radius:9px;font-family:inherit;font-size:13.5px;font-weight:500;color:#5D6B63;cursor:pointer;transition:all .18s;line-height:1.2}
+  .seg button.on{background:#fff;color:var(--green);box-shadow:0 2px 10px rgba(4,41,28,.12);font-weight:600}
+  .submit{width:100%;min-height:58px;margin-top:20px;border:0;border-radius:14px;cursor:pointer;
+    background:linear-gradient(135deg,#E3C583 0%, var(--gold) 45%, #B98C36 100%);
+    color:#08301F;font-family:inherit;font-size:17px;font-weight:600;letter-spacing:.04em;
+    box-shadow:0 14px 28px -12px rgba(166,124,46,.75), inset 0 1px 0 rgba(255,255,255,.5);}
+  .submit[disabled]{filter:grayscale(.25) brightness(.96);cursor:progress}
+  .foot{text-align:center;margin-top:16px;font-size:10.5px;color:rgba(248,240,224,.55);letter-spacing:.06em}
+  .foot b{color:var(--gold-light);font-weight:500}
+  .toast{display:none;margin-top:14px;padding:13px 15px;border-radius:12px;font-size:13.5px;line-height:1.8;background:#FBEAE7;border:1px solid #E9BFB6;color:#8C2B1E}
+  .toast.show{display:block}
+  .pick{display:none;margin-top:14px;padding:15px;border-radius:14px;background:#FFFDF8;border:1px solid var(--line)}
+  .pick.show{display:block}
+  .pick p{margin:0 0 11px;font-size:13.5px;color:var(--green);font-weight:600}
+  .pick .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .pick .opts button{min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--gold);background:#fff;color:var(--green);font-family:inherit;font-size:14px;font-weight:500;cursor:pointer}
+  .success{display:none;text-align:center;padding:6px 2px 2px}
+  .success.show{display:block}
+  .seal{width:78px;height:78px;margin:0 auto 14px;display:block}
+  .seal circle{stroke:var(--gold);stroke-width:1.4;fill:none;opacity:.55}
+  .seal path{stroke:var(--gold);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .success h2{font-family:'Amiri',serif;font-size:25px;color:var(--green);margin:0 0 5px}
+  .success .sub{font-size:12.5px;color:var(--muted);margin:0 0 16px}
+  .receipt{text-align:right;background:#FFFDF8;border:1px solid var(--line);border-radius:14px;padding:3px 15px;margin-bottom:18px}
+  .receipt div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:13.5px;border-bottom:1px dashed rgba(220,201,160,.8)}
+  .receipt div:last-child{border-bottom:0}
+  .receipt span{color:var(--muted)}
+  .receipt b{color:var(--green);font-weight:600;text-align:left}
+  .ghost{width:100%;min-height:52px;border-radius:12px;border:1px solid var(--green);background:transparent;color:var(--green);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
+  iframe.sink{display:none}
+  @media (max-width:560px){
+    body{padding:12px 11px 24px}
+    .shell{max-width:100%}
+    .brand{margin-bottom:12px}
+    .mark{width:38px;height:38px}
+    .wordmark{font-size:34px}
+    .tagline{font-size:9px;letter-spacing:.24em}
+    .rule{width:132px;margin-top:9px}
+    .card{padding:22px 14px 20px;border-radius:16px}
+    .card::before{inset:6px;border-radius:11px}
+    .head h1{font-size:23px}
+    .head p{font-size:12px}
+    .sect{margin:18px 0 12px}
+    .row{grid-template-columns:1fr;gap:0}
+    input[type=text],input[type=date],input[type=time],textarea{height:54px;font-size:16px;padding:0 13px}
+    textarea{height:auto;min-height:76px;padding:12px 13px}
+    .seg button{min-height:48px;font-size:13.5px}
+    .submit{min-height:60px;font-size:17px}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+      <g fill="none" stroke="#C8A048" stroke-width="1.6">
+        <path d="M50 6 L61 38 L94 50 L61 62 L50 94 L39 62 L6 50 L39 38 Z"/>
+        <path d="M50 24 L56 44 L76 50 L56 56 L50 76 L44 56 L24 50 L44 44 Z" opacity=".65"/>
+        <circle cx="50" cy="50" r="3.2" fill="#C8A048" stroke="none"/>
+      </g>
+    </svg>
+    <div class="wordmark">أثر</div>
+    <div class="tagline">Athar Quran Academy</div>
+    <div class="rule"><i></i><b></b><i></i></div>
+  </div>
+
+  <div class="card">
+    <div id="formView">
+      <div class="head">
+        <h1>تسجيل حصة</h1>
+        <p>التسجيل يوصل على طول لسجل حصصك في شيت المعلم.</p>
+      </div>
+
+      <form id="sessionForm" method="POST" target="sink" novalidate
+            action="https://script.google.com/macros/s/AKfycbx1r_D_0DGlILXBdc4PygZa_4gMmY8T_mApOPglPzmj9hThmWKOcfF50PlwtuXT2L9xjw/exec">
+        <div class="sect"><span>المعلم والطالب</span><i></i></div>
+
+        <div class="field">
+          <label class="label" for="teacherName">اسم المعلم / المعلمة <span>*</span></label>
+          <input id="teacherName" name="teacherName" type="text" placeholder="اكتب اسمك — أول اسم أو اسمين" autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label class="label" for="studentName">اسم الطالب <span>*</span></label>
+          <input id="studentName" name="studentName" type="text" placeholder="اكتب اسم الطالب — أول اسم أو اسمين">
+        </div>
+
+        <div class="sect"><span>بيانات الحصة</span><i></i></div>
+
+        <div class="row">
+          <div class="field">
+            <label class="label" for="date">التاريخ <span>*</span></label>
+            <input id="date" name="date" type="date">
+          </div>
+          <div class="field">
+            <label class="label" for="time">الوقت</label>
+            <input id="time" name="time" type="time">
+          </div>
+        </div>
+
+        <input type="hidden" id="type" name="type" value="حصة أساسية">
+        <div class="field">
+          <label class="label">نوع الحصة</label>
+          <div class="seg" id="typeSeg">
+            <button type="button" data-v="حصة أساسية" class="on">حصة أساسية</button>
+            <button type="button" data-v="مراجعة">مراجعة</button>
+            <button type="button" data-v="اختبار">اختبار</button>
+            <button type="button" data-v="تعويضية">تعويضية</button>
+          </div>
+        </div>
+
+        <input type="hidden" id="minutes" name="minutes" value="40">
+        <div class="field">
+          <label class="label">المدة (دقيقة)</label>
+          <div class="seg" id="minutesSeg">
+            <button type="button" data-v="40" class="on">٤٠</button>
+            <button type="button" data-v="45">٤٥</button>
+            <button type="button" data-v="60">٦٠</button>
+          </div>
+        </div>
+
+        <input type="hidden" id="attendance" name="attendance" value="حضر">
+        <div class="field">
+          <label class="label">الحضور</label>
+          <div class="seg" id="attSeg">
+            <button type="button" data-v="حضر" class="on">حضر</button>
+            <button type="button" data-v="غياب">غياب</button>
+            <button type="button" data-v="تأجيل">تأجيل</button>
+            <button type="button" data-v="ملغاة">ملغاة</button>
+          </div>
+        </div>
+
+        <div class="sect"><span>المحتوى</span><i></i></div>
+
+        <div class="field">
+          <label class="label" for="surah">السورة / الورد</label>
+          <input id="surah" name="surah" type="text" list="surahList" placeholder="مثال: البقرة ١–٥">
+          <datalist id="surahList"></datalist>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label class="label" for="hifz">الحفظ</label>
+            <input id="hifz" name="hifz" type="text" placeholder="التقييم">
+          </div>
+          <div class="field">
+            <label class="label" for="tajweed">التجويد</label>
+            <input id="tajweed" name="tajweed" type="text" placeholder="التقييم">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="homework">الواجب</label>
+          <input id="homework" name="homework" type="text" placeholder="الواجب المطلوب">
+        </div>
+
+        <div class="field">
+          <label class="label" for="notes">ملاحظات</label>
+          <textarea id="notes" name="notes" rows="2" placeholder="أي ملاحظة على الطالب"></textarea>
+        </div>
+
+        <button class="submit" type="submit" id="submitBtn">تسجيل الحصة</button>
+
+        <div class="pick" id="pickPanel">
+          <p id="pickMsg"></p>
+          <div class="opts" id="pickOpts"></div>
+        </div>
+
+        <div class="toast" id="toast"></div>
+      </form>
+      <iframe class="sink" name="sink" id="sink" title="sink"></iframe>
+    </div>
+
+    <div class="success" id="successView">
+      <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="46"/>
+        <circle cx="50" cy="50" r="38" opacity=".35"/>
+        <path d="M32 51 L45 64 L69 38"/>
+      </svg>
+      <h2>تم تسجيل الحصة</h2>
+      <p class="sub">اتكتبت في سجل حصصك</p>
+      <div class="receipt" id="receipt"></div>
+      <button class="ghost" id="againBtn" type="button">تسجيل حصة أخرى</button>
+    </div>
+  </div>
+
+  <div class="foot">أكاديمية <b>أثر</b> · سجل الحصص</div>
+</div>
+
+<script>
+  var SURAHS = ['الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function pad(n){ return ('0'+n).slice(-2); }
+  function arDate(iso){
+    var m = String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? (m[3] + ' / ' + m[2] + ' / ' + m[1]) : iso;
+  }
+  function toast(msg){ var t=$('toast'); t.textContent=msg; t.className='toast show'; }
+  function clearToast(){ $('toast').className='toast'; }
+  function hidePick(){ $('pickPanel').className='pick'; }
+
+  var now = new Date();
+  $('date').value = now.getFullYear() + '-' + pad(now.getMonth()+1) + '-' + pad(now.getDate());
+  $('time').value = pad(now.getHours()) + ':' + pad(now.getMinutes());
+
+  var dl = $('surahList');
+  SURAHS.forEach(function(s){ var o=document.createElement('option'); o.value=s; dl.appendChild(o); });
+
+  function segInit(id, hiddenId){
+    var box = $(id);
+    box.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      Array.prototype.forEach.call(box.children, function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      $(hiddenId).value = b.getAttribute('data-v');
+    });
+  }
+  segInit('typeSeg','type'); segInit('minutesSeg','minutes'); segInit('attSeg','attendance');
+
+  var waiting = false, fallbackTimer = null;
+
+  function setBusy(on){
+    var b = $('submitBtn');
+    b.disabled = on;
+    b.textContent = on ? 'جارٍ التسجيل…' : 'تسجيل الحصة';
+  }
+
+  function onSubmit(e){
+    e.preventDefault();
+    clearToast(); hidePick();
+    if(!$('teacherName').value.trim()){ toast('اكتب اسمك الأول.'); $('teacherName').focus(); return false; }
+    if(!$('studentName').value.trim()){ toast('اكتب اسم الطالب.'); $('studentName').focus(); return false; }
+    if(!$('date').value){ toast('حدّد تاريخ الحصة.'); return false; }
+
+    setBusy(true);
+    waiting = true;
+    if(fallbackTimer) clearTimeout(fallbackTimer);
+    fallbackTimer = setTimeout(function(){
+      if(!waiting) return;
+      waiting = false; setBusy(false);
+      toast('لو الرسالة ما ظهرتش، راجع سجل حصصك — التسجيل ممكن يكون وصل.');
+    }, 15000);
+    return true;
+  }
+  $('sessionForm').addEventListener('submit', onSubmit);
+
+  window.addEventListener('message', function(ev){
+    var data = ev.data;
+    if(typeof data === 'string'){
+      try { data = JSON.parse(data); } catch (e) { return; }
+    }
+    if(!data || data.athar !== 'session') return;
+    waiting = false;
+    if(fallbackTimer) clearTimeout(fallbackTimer);
+    setBusy(false);
+    if(data.ok){ showSuccess(data); return; }
+    if(data.options && data.options.length){ showPick(data); return; }
+    toast(data.message || 'تعذّر التسجيل.');
+  });
+
+  function showPick(res){
+    $('pickMsg').textContent = res.message || 'اختار الاسم:';
+    var box = $('pickOpts');
+    box.innerHTML = '';
+    res.options.forEach(function(name){
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = name;
+      b.addEventListener('click', function(){
+        if(res.field === 'teacher') $('teacherName').value = name;
+        else $('studentName').value = name;
+        hidePick();
+        $('sessionForm').requestSubmit();
+      });
+      box.appendChild(b);
+    });
+    $('pickPanel').className = 'pick show';
+  }
+
+  function showSuccess(res){
+    var rows = [
+      ['الطالب', res.student],
+      ['المعلم', res.teacher],
+      ['التاريخ', arDate(res.date) + ' · ' + res.time],
+      ['نوع الحصة', res.type],
+      ['المدة', res.minutes ? (res.minutes + ' دقيقة') : '—'],
+      ['الحضور', res.attendance]
+    ];
+    if(res.sheetName) rows.push(['اتسجلت في', res.sheetName.replace(/\n/g,' ').slice(0,40)]);
+    $('receipt').innerHTML = rows.map(function(r){
+      return '<div><span>' + r[0] + '</span><b>' + esc(r[1]) + '</b></div>';
+    }).join('');
+    $('formView').style.display = 'none';
+    $('successView').className = 'success show';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  $('againBtn').addEventListener('click', function(){
+    $('successView').className = 'success';
+    $('formView').style.display = 'block';
+    $('studentName').value = '';
+    $('surah').value = ''; $('hifz').value = ''; $('tajweed').value = '';
+    $('homework').value = ''; $('notes').value = '';
+    var n = new Date();
+    $('date').value = n.getFullYear() + '-' + pad(n.getMonth()+1) + '-' + pad(n.getDate());
+    $('time').value = pad(n.getHours()) + ':' + pad(n.getMinutes());
+    clearToast(); hidePick();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
